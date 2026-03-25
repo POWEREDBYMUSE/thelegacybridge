@@ -193,6 +193,38 @@ body{
   font-size:1.4rem;font-weight:400;
   color:var(--gold-light);margin-bottom:1rem;line-height:1.25;
 }
+.span-details{
+  margin-top:1.25rem;padding-top:1.25rem;
+  border-top:0.5px solid rgba(201,168,76,0.1);
+}
+.span-details-duration{
+  font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:.2em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:1rem;display:block;
+}
+.span-details-list{
+  list-style:none;padding:0;margin:0 0 1.1rem;
+}
+.span-details-list li{
+  font-family:'Cormorant Garamond',serif;font-size:.95rem;
+  color:var(--text-secondary);line-height:1.7;
+  padding:.25rem 0 .25rem 1.25rem;position:relative;
+}
+.span-details-list li::before{
+  content:'·';position:absolute;left:0;color:var(--gold-dim);font-size:1.1rem;top:.15rem;
+}
+.span-result{
+  display:flex;gap:.75rem;align-items:flex-start;
+  background:rgba(201,168,76,0.05);padding:.85rem 1rem;
+  border-left:2px solid rgba(201,168,76,0.4);
+}
+.span-result-label{
+  font-family:'Cinzel',serif;font-size:7.5px;letter-spacing:.2em;
+  color:var(--gold-dim);text-transform:uppercase;flex-shrink:0;padding-top:.2rem;
+}
+.span-result-text{
+  font-family:'Cormorant Garamond',serif;font-size:.95rem;
+  color:var(--text-secondary);line-height:1.65;font-style:italic;
+}
 .span-desc{
   font-size:.95rem;color:var(--text-secondary);line-height:1.8;
 }
@@ -202,6 +234,62 @@ body{
   color:var(--gold-dim);text-transform:uppercase;
   border-bottom:0.5px solid rgba(201,168,76,0.2);padding-bottom:2px;
 }
+.span-toggle{
+  display:flex;align-items:center;gap:10px;margin-top:1.5rem;
+  font-family:'Cinzel',serif;font-size:8px;letter-spacing:.2em;
+  color:var(--gold-dim);text-transform:uppercase;cursor:pointer;
+  background:none;border:none;padding:0;transition:color .2s;
+}
+.span-toggle:hover{color:var(--gold)}
+.span-toggle-icon{
+  width:18px;height:18px;border:0.5px solid rgba(201,168,76,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;color:var(--gold-dim);flex-shrink:0;
+  transition:all .3s;font-style:normal;font-family:sans-serif;font-weight:300;
+}
+.span-drawer{
+  max-height:0;overflow:hidden;
+  transition:max-height .5s cubic-bezier(.4,0,.2,1), opacity .4s ease;
+  opacity:0;
+}
+.span-drawer.open{max-height:1200px;opacity:1}
+.span-toggle.open .span-toggle-icon{transform:rotate(45deg);border-color:rgba(201,168,76,0.6);color:var(--gold)}
+.span-toggle.open{color:var(--gold)}
+.drawer-inner{padding-top:2rem;border-top:0.5px solid rgba(201,168,76,0.1);margin-top:1.5rem}
+.drawer-hook{
+  font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:300;
+  color:var(--text-secondary);line-height:1.8;margin-bottom:1.5rem;font-style:italic;
+}
+.drawer-body{
+  font-family:'Cormorant Garamond',serif;font-size:1rem;
+  color:var(--text-secondary);line-height:1.85;margin-bottom:1.5rem;
+}
+.drawer-section-label{
+  font-family:'Cinzel',serif;font-size:8px;letter-spacing:.25em;
+  color:var(--gold-dim);text-transform:uppercase;margin-bottom:.9rem;margin-top:1.5rem;
+}
+.drawer-list{list-style:none;padding:0;margin:0 0 1.25rem}
+.drawer-list li{
+  font-family:'Cormorant Garamond',serif;font-size:1rem;
+  color:var(--text-secondary);line-height:1.7;
+  padding:.35rem 0 .35rem 1.25rem;position:relative;
+  border-bottom:0.5px solid rgba(201,168,76,0.06);
+}
+.drawer-list li:last-child{border-bottom:none}
+.drawer-list li::before{
+  content:'—';position:absolute;left:0;color:var(--gold-dim);
+  font-size:.85rem;top:.4rem;
+}
+.drawer-list li strong{color:var(--text-primary);font-weight:500}
+.drawer-why{
+  background:rgba(201,168,76,0.04);border-left:2px solid rgba(201,168,76,0.35);
+  padding:1rem 1.25rem;margin-top:1.25rem;
+}
+.drawer-why p{
+  font-family:'Cormorant Garamond',serif;font-size:.95rem;
+  color:var(--text-secondary);line-height:1.8;margin:0;
+}
+.drawer-why strong{color:var(--gold-pale);font-weight:400;}
 
 /* ── QUOTE BREAK ── */
 .quote-break{
@@ -474,6 +562,8 @@ body{
   <p class="section-sub">Every leader who enters begins at the same first span. Each phase prepares you fully for the next — no shortcuts, no skipping ahead.</p>
 
   <div class="spans">
+
+    <!-- SPAN ONE -->
     <div class="span-card">
       <div class="span-left">
         <span class="span-roman">Span One</span>
@@ -481,10 +571,52 @@ body{
       </div>
       <div>
         <div class="span-name">The Abundance Shift</div>
-        <div class="span-desc">A 12-module readiness program that stabilizes your leadership and prepares your ecosystem to receive regenerative infrastructure. You clarify your signal, map your capital flows, and release the bottlenecks holding your vision in place.</div>
-        <span class="span-tag">~6 weeks &nbsp;·&nbsp; Self-paced</span>
+        <div class="span-desc">Where your impact stops depending on your exhaustion.</div>
+        <div class="span-details">
+          <span class="span-details-duration">90-Day Leadership &amp; Ecosystem Alignment</span>
+          <ul class="span-details-list">
+            <li>Weekly strategic advisory sessions</li>
+            <li>Guided ecosystem, capital, and impact clarity work</li>
+            <li>Governance, roles, and decision structure alignment</li>
+            <li>Integration practices to support sustainable leadership</li>
+          </ul>
+          <div class="span-result">
+            <span class="span-result-label">Result</span>
+            <span class="span-result-text">Your leadership and ecosystem become clear, steady, and prepared to support growth without added strain.</span>
+          </div>
+        </div>
+        <span class="span-tag" style="margin-top:1.25rem">~6 weeks &nbsp;·&nbsp; Self-paced</span>
+        <button class="span-toggle" onclick="toggleSpan(this)" aria-expanded="false">
+          <span class="span-toggle-icon">+</span>
+          Learn more
+        </button>
+        <div class="span-drawer">
+          <div class="drawer-inner">
+            <p class="drawer-hook">You've built something meaningful. But right now, too much of it still depends on you.</p>
+            <p class="drawer-body">The Abundance Shift™ is the first step across your Legacy Bridge — where your leadership, capital, and ecosystem begin to organize in a way that actually supports you back. Not more effort. Not starting over. Just strengthening what's already working so it can finally hold and grow what's coming next.</p>
+            <div class="drawer-section-label">If this is where you are</div>
+            <ul class="drawer-list">
+              <li>You're carrying more than people realize</li>
+              <li>Growth is happening, but it's not fully supported</li>
+              <li>Funding comes in, but doesn't flow consistently</li>
+              <li>Your work still relies heavily on your constant presence</li>
+            </ul>
+            <div class="drawer-section-label">This is what shifts here</div>
+            <ul class="drawer-list">
+              <li><strong>Your impact</strong> becomes clear, visible, and fundable</li>
+              <li><strong>Your leadership</strong> feels steady instead of stretched</li>
+              <li><strong>Your ecosystem</strong> begins to move with you, not because of you</li>
+              <li><strong>Your work</strong> becomes ready to receive and sustain higher levels of abundance</li>
+            </ul>
+            <div class="drawer-why">
+              <p>Because scaling without this creates more pressure.<br><strong>With this... everything that follows becomes self-sustaining and regenerative.</strong></p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+
+    <!-- SPAN TWO -->
     <div class="span-card">
       <div class="span-left">
         <span class="span-roman">Span Two</span>
@@ -492,21 +624,104 @@ body{
       </div>
       <div>
         <div class="span-name">The Visionary Reset Retreat</div>
-        <div class="span-desc">An in-person luxury threshold experience that anchors your leadership shift in the body. Nervous system regulation, embodied clarity, and deep trust-building with aligned visionary leaders.</div>
-        <span class="span-tag">In-person &nbsp;·&nbsp; Immersive</span>
+        <div class="span-desc">Where your leadership recalibrates before everything expands.</div>
+        <div class="span-details">
+          <span class="span-details-duration">2-Day Immersive Reset + 6-Week Integration</span>
+          <ul class="span-details-list">
+            <li>In-person retreat in a high-care, immersive environment</li>
+            <li>Nervous system regulation and embodiment practices</li>
+            <li>Facilitated reflection, vision alignment, and peer connection</li>
+            <li>6-week integration support to stabilize new leadership capacity</li>
+          </ul>
+          <div class="span-result">
+            <span class="span-result-label">Result</span>
+            <span class="span-result-text">You return grounded, clear, and resourced — able to lead with focus, creativity, and steadiness.</span>
+          </div>
+        </div>
+        <span class="span-tag" style="margin-top:1.25rem">In-person &nbsp;·&nbsp; Immersive</span>
+        <button class="span-toggle" onclick="toggleSpan(this)" aria-expanded="false">
+          <span class="span-toggle-icon">+</span>
+          Learn more
+        </button>
+        <div class="span-drawer">
+          <div class="drawer-inner">
+            <p class="drawer-hook">You've been holding a lot — vision, responsibility, decisions, and people who rely on you.</p>
+            <p class="drawer-body">The Visionary Reset Retreat is where you step out of the pressure long enough to reset how you lead from within — so what you've built can grow without costing you your clarity, energy, or peace. This isn't stepping away from your work. This is strengthening the leader your work depends on.</p>
+            <div class="drawer-section-label">If this is where you are</div>
+            <ul class="drawer-list">
+              <li>You're making high-level decisions while carrying constant mental load</li>
+              <li>You rarely get space to think clearly without pressure</li>
+              <li>Your body is holding more stress than your role requires</li>
+              <li>You're leading others, but don't always feel fully supported yourself</li>
+            </ul>
+            <div class="drawer-section-label">This is what shifts here</div>
+            <ul class="drawer-list">
+              <li><strong>Your nervous system</strong> returns to calm, clear, and regulated leadership</li>
+              <li><strong>Your thinking</strong> becomes sharper, more creative, and more strategic</li>
+              <li><strong>Your leadership</strong> feels grounded instead of reactive</li>
+              <li><strong>Your relationships</strong> and collaborations strengthen through clarity and presence</li>
+            </ul>
+            <div class="drawer-why">
+              <p>Because expanding your impact without resetting your capacity leads to burnout.<br><strong>With this... you lead from a place that can actually hold what's next.</strong></p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+
+    <!-- SPAN THREE -->
     <div class="span-card">
       <div class="span-left">
         <span class="span-roman">Span Three</span>
         <span class="span-number">III</span>
       </div>
       <div>
-        <div class="span-name">ABRE Engine Installation</div>
-        <div class="span-desc">A done-with-you build of your regenerative fundraising and impact infrastructure. The engine that allows your work to sustain itself — attracting sponsors, activating campaigns, and circulating capital without your constant effort.</div>
-        <span class="span-tag">Done-with-you &nbsp;·&nbsp; Infrastructure</span>
+        <div class="span-name">The ABRE Engine</div>
+        <div class="span-desc">Where your impact becomes self-sustaining.</div>
+        <div class="span-details">
+          <span class="span-details-duration">3–6 Month Infrastructure Installation</span>
+          <ul class="span-details-list">
+            <li>Design and implementation of funding &amp; sponsorship systems</li>
+            <li>Operational workflows and partner coordination structures</li>
+            <li>Impact tracking, reporting, and visibility infrastructure</li>
+            <li>Financial flow and allocation alignment</li>
+          </ul>
+          <div class="span-result">
+            <span class="span-result-label">Result</span>
+            <span class="span-result-text">Your ecosystem operates as a coordinated system — structured, scalable, and built to sustain impact over time.</span>
+          </div>
+        </div>
+        <span class="span-tag" style="margin-top:1.25rem">Done-with-you &nbsp;·&nbsp; Infrastructure</span>
+        <button class="span-toggle" onclick="toggleSpan(this)" aria-expanded="false">
+          <span class="span-toggle-icon">+</span>
+          Learn more
+        </button>
+        <div class="span-drawer">
+          <div class="drawer-inner">
+            <p class="drawer-hook">You've done the work to stabilize your leadership. You've reset how you show up. Now your ecosystem is ready for something more — not more effort, but better design.</p>
+            <p class="drawer-body">The ABRE Engine™ is where everything begins to connect — your funding, your systems, your partnerships, and your impact — so your work can grow, operate, and sustain without depending on you to hold it all together. This is where your vision becomes infrastructure.</p>
+            <div class="drawer-section-label">If this is where you are</div>
+            <ul class="drawer-list">
+              <li>Your impact is real, but your systems feel fragmented</li>
+              <li>Funding requires constant effort instead of flowing consistently</li>
+              <li>Too much still relies on you to coordinate and execute</li>
+              <li>Growth is happening, but it's not yet scalable or sustainable</li>
+            </ul>
+            <div class="drawer-section-label">This is what shifts here</div>
+            <ul class="drawer-list">
+              <li><strong>Your funding</strong> becomes structured, repeatable, and aligned</li>
+              <li><strong>Your operations</strong> become clear, coordinated, and efficient</li>
+              <li><strong>Your impact</strong> becomes measurable, visible, and scalable</li>
+              <li><strong>Your ecosystem</strong> begins to run as a system — not a set of moving parts</li>
+            </ul>
+            <div class="drawer-why">
+              <p>Because without infrastructure, impact stays dependent on effort.<br><strong>With this... your work becomes self-sustaining, scalable, and regenerative.</strong></p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+
   </div>
 </section>
 
@@ -829,6 +1044,17 @@ body{
 </footer>
 
 <script>
+function toggleSpan(btn){
+  var drawer=btn.nextElementSibling;
+  var isOpen=drawer.classList.contains('open');
+  drawer.classList.toggle('open',!isOpen);
+  btn.classList.toggle('open',!isOpen);
+  btn.setAttribute('aria-expanded',String(!isOpen));
+  var label=btn.querySelector('.span-toggle-icon');
+  if(label) label.textContent=isOpen?'+':'×';
+  var text=btn.lastChild;
+  if(text && text.nodeType===3) btn.lastChild.textContent=isOpen?' Learn more':' Close';
+}
 var cur=0,TOTAL=7;
 function go(n){
   if(cur==='r'){document.getElementById('result-section').classList.remove('active')}
